@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Arjun Ramavat — Senior Full-Stack Developer with 6+ years building products across fintech, healthcare, hospitality, education and industrial domains. Open to remote and on-site roles.">
 <link rel="icon" href="data:,">
 <title>Arjun Ramavat — Senior Full-Stack Developer</title>
@@ -12,15 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --bg:#f4f4f1; --panel:#ffffff; --ink:#111318; --muted:#5c6068;
   --line:#111318; --line-soft:#d9d9d4; --accent:#2438e8; --accent-ink:#ffffff;
   --highlight:#d8f34e; --field:#ffffff;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0f1013;--panel:#16181d;--ink:#f2f2ec;--muted:#a6a9b2;--line:#f2f2ec;--line-soft:#2c2f36;--accent:#8aa0ff;--accent-ink:#0f1013;--highlight:#d8f34e;--field:#16181d}
-}
-html[data-theme="dark"]{--bg:#0f1013;--panel:#16181d;--ink:#f2f2ec;--muted:#a6a9b2;--line:#f2f2ec;--line-soft:#2c2f36;--accent:#8aa0ff;--accent-ink:#0f1013;--highlight:#d8f34e;--field:#16181d}
-html[data-theme="light"]{--bg:#f4f4f1;--panel:#ffffff;--ink:#111318;--muted:#5c6068;--line:#111318;--line-soft:#d9d9d4;--accent:#2438e8;--accent-ink:#ffffff;--highlight:#d8f34e;--field:#ffffff}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0f1013;--panel:#16181d;--ink:#f2f2ec;--muted:#a6a9b2;--line:#f2f2ec;--line-soft:#2c2f36;--accent:#8aa0ff;--accent-ink:#0f1013;--highlight:#d8f34e;--field:#16181d}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f4f1;--panel:#ffffff;--ink:#111318;--muted:#5c6068;--line:#111318;--line-soft:#d9d9d4;--accent:#2438e8;--accent-ink:#ffffff;--highlight:#d8f34e;--field:#ffffff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -518,14 +516,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <script>
-// Theme toggle (in-memory only)
+// Theme toggle (in-memory only) — light by default, regardless of system setting
 var themeBtn = document.getElementById('themeBtn');
 themeBtn.addEventListener('click', function () {
-  var current = document.documentElement.getAttribute('data-theme');
-  if (!current) {
-    current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  var current = document.documentElement.getAttribute('data-theme') || 'light';
+  var next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (schemeMeta) schemeMeta.setAttribute('content', next);
 });
 
 // Mobile menu
